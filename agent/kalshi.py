@@ -154,42 +154,69 @@ def market_prices(market: dict) -> dict:
     return {"yes_bid": yes_bid, "yes_ask": yes_ask, "no_bid": no_bid, "no_ask": no_ask, "mid": mid}
 
 
-def eligible(event: dict, market: dict, cfg: PaperConfig, now: datetime) -> bool:
+def rejection(event: dict, market: dict, cfg: PaperConfig, now: datetime) -> str | None:
+    """Why a market is left out, or None if it qualifies."""
     if event.get("category") in cfg.excluded_categories:
-        return False
+        return "category"
     if market.get("market_type") != "binary" or market.get("status") not in ("active", "open"):
-        return False
+        return "not an open binary market"
     closes = guard.parse_time(market.get("close_time"))
     if closes is None:
-        return False
+        return "no close time"
     days = (closes - now).total_seconds() / 86400
-    if not cfg.min_days_to_close <= days <= cfg.max_days_to_close:
-        return False
+    if days < cfg.min_days_to_close:
+        return "closes too soon"
+    if days > cfg.max_days_to_close:
+        return "closes too late"
     p = market_prices(market)
     if None in (p["yes_bid"], p["yes_ask"], p["mid"]):
-        return False
+        return "no prices"
     if p["yes_ask"] - p["yes_bid"] > cfg.max_spread + 1e-9:
-        return False
+        return "spread too wide"
     if not cfg.min_price <= p["mid"] <= cfg.max_price:
-        return False
-    volume, interest = to_float(market.get("volume_fp")) or 0.0, to_float(market.get("open_interest_fp")) or 0.0
-    return volume >= cfg.min_volume and interest >= cfg.min_open_interest
+        return "price near certain"
+    if (to_float(market.get("volume_fp")) or 0.0) < cfg.min_volume:
+        return "low volume"
+    if (to_float(market.get("open_interest_fp")) or 0.0) < cfg.min_open_interest:
+        return "low open interest"
+    return None
 
 
-def list_candidates(cfg: PaperConfig, now: datetime, opener: Callable[..., Any] | None = None) -> list[tuple[dict, dict]]:
-    """Open events with nested markets; at most one market per event (the one priced nearest 50%)."""
+def eligible(event: dict, market: dict, cfg: PaperConfig, now: datetime) -> bool:
+    return rejection(event, market, cfg, now) is None
+
+
+def list_candidates(cfg: PaperConfig, now: datetime, opener: Callable[..., Any] | None = None,
+                    stats: dict | None = None) -> list[tuple[dict, dict]]:
+    """Open events with nested markets; at most one market per event (the one priced nearest 50%).
+
+    `stats`, if given, collects how many events and markets were scanned and why markets were left out.
+    """
     found: list[tuple[dict, dict]] = []
+    stats = stats if stats is not None else {}
+    reasons: dict = stats.setdefault("rejected", {})
     cursor = None
     for _ in range(cfg.max_event_pages):
         page = get_json("/events", {"status": "open", "with_nested_markets": "true", "limit": 200, "cursor": cursor}, opener)
-        for event in page.get("events") or []:
-            markets = [m for m in event.get("markets") or [] if eligible(event, m, cfg, now)]
+        events = page.get("events") or []
+        stats["pages"] = stats.get("pages", 0) + 1
+        stats["events"] = stats.get("events", 0) + len(events)
+        for event in events:
+            markets = []
+            for m in event.get("markets") or []:
+                stats["markets"] = stats.get("markets", 0) + 1
+                why = rejection(event, m, cfg, now)
+                if why is None:
+                    markets.append(m)
+                else:
+                    reasons[why] = reasons.get(why, 0) + 1
             if markets:
                 best = min(markets, key=lambda m: abs(market_prices(m)["mid"] - 0.5))
                 found.append((event, best))
         cursor = page.get("cursor")
         if not cursor:
             break
+    stats["eligible_events"] = len(found)
     return found
 
 
@@ -389,8 +416,10 @@ def run(argv: list[str] | None = None, now: datetime | None = None, opener: Call
     new_rows: list[dict] = []
     record: dict = {"kind": "run", "ts": now.isoformat(timespec="seconds"), "settled_now": len(newly_settled)}
     if reason is None:
-        picked = choose(list_candidates(cfg, now, opener), {f["ticker"] for f in forecasts},
+        scan: dict = {}
+        picked = choose(list_candidates(cfg, now, opener, scan), {f["ticker"] for f in forecasts},
                         {f.get("event_ticker") for f in forecasts}, slots)
+        record["scan"] = scan
         if not picked:
             reason = "no eligible market"
         else:

@@ -193,8 +193,10 @@ def test_one_market_per_event_across_pages_then_soonest_first():
          event("E2", [market("E2-A", "E2", days=2)], category="Sports")],
         [event("E3", [market("E3-A", "E3", days=2)]), event("E4", [market("E4-A", "E4", days=9)])],
     ]
-    found = kalshi.list_candidates(cfg, NOW, FakeApi(pages))
+    stats: dict = {}
+    found = kalshi.list_candidates(cfg, NOW, FakeApi(pages), stats)
     assert [m["ticker"] for _e, m in found] == ["E1-B", "E3-A", "E4-A"]
+    assert stats == {"rejected": {"category": 1}, "pages": 2, "events": 4, "markets": 5, "eligible_events": 3}
     picked = kalshi.choose(found, done_tickers={"E4-A"}, done_events={"E1"}, limit=5)
     assert [m["ticker"] for _e, m in picked] == ["E3-A"]
     assert [m["ticker"] for _e, m in kalshi.choose(found, set(), set(), 2)] == ["E3-A", "E1-B"]
