@@ -2,6 +2,21 @@
 
 Newest first. Each entry: date, what changed, the evidence, who decided.
 
+## 2026-11-28: E5 Kalshi paper test approved and started (owner approval, agent design)
+
+- The owner approved E5 on Nov 28: a paper test of the same model panel on Kalshi markets, using
+  up to $15 of the OpenRouter credits already bought under E3. No Kalshi account, no orders.
+- `agent/kalshi.py`, run every 3 hours by `.github/workflows/kalshi_paper.yaml`: up to 2 markets a
+  run and 6 a day, closing in 1 to 14 days, liquid (spread 6 cents or less), sports, crypto,
+  financial and mention markets left out, one market per event. The models never see the price.
+- Paper rule: buy 10 contracts of the side whose expected value per contract beats the ask by
+  5 cents after Kalshi's taker fee (0.07 x C x P x (1 - P), rounded up to the cent). Accuracy is
+  also scored against the market's own mid price (Brier).
+- Caps: $15 of model spend in total, $2 a run, no new markets after Dec 21. Stop rule: paper profit
+  after fees below zero once 40 or more markets have resolved.
+- The tournament job and E5 now share one GitHub run queue (`openrouter-key`), so they never spend
+  on the key at once; E5's spend is taken out of the tournament job's cost measurement.
+
 ## 2026-11-24: GitHub disabled the fork's workflows (agent)
 
 - No runs after Nov 24 00:04 UTC. The Actions page said GitHub had disabled workflows on this fork

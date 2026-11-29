@@ -144,6 +144,16 @@ def resolve_tournament(track: guard.TrackPlan):
     raise ValueError(f"track '{track.name}' has no tournament")
 
 
+def external_spend(records_path: Path) -> list[dict]:
+    """Spend on the same OpenRouter key by other jobs (E5's Kalshi paper test), for the cost ratio."""
+    path = Path(records_path).parent / "kalshi" / "runs.jsonl"
+    return [
+        {"kind": "external", "ts": r.get("ts"), "cost_usd": r.get("cost_usd")}
+        for r in guard.read_records(path)
+        if r.get("cost_usd")
+    ]
+
+
 def all_reports_flat(results: list) -> list:
     return [report for reports in results for report in reports]
 
@@ -220,7 +230,7 @@ def run(argv: list[str] | None = None, now: datetime | None = None) -> int:
 
     secrets = [os.getenv(name) for name in SECRET_ENV_NAMES]  # never written to a record
     balance_before = guard.fetch_openrouter_balance(openrouter_key, funded_usd=cfg.funded_usd)
-    plan = guard.plan_run(cfg, balance_before.remaining, now, mode, records)
+    plan = guard.plan_run(cfg, balance_before.remaining, now, mode, records + external_spend(records_path))
     summary = ", ".join(f"{t.name}: {t.predictions} forecasts/question" for t in plan.tracks) or "no tracks"
     print(
         f"Plan: go={plan.go} ({plan.reason}); balance={balance_before.remaining} [{balance_before.source}]; "

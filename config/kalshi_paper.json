@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "budget_usd": 15.0,
+  "predictions_per_market": 2,
+  "max_markets_per_run": 2,
+  "max_markets_per_day": 6,
+  "last_open_date": "2026-12-21",
+  "min_days_to_close": 1,
+  "max_days_to_close": 14,
+  "min_price": 0.08,
+  "max_price": 0.92,
+  "max_spread": 0.06,
+  "min_volume": 2000,
+  "min_open_interest": 500,
+  "excluded_categories": ["Sports", "Crypto", "Financials", "Mentions"],
+  "contracts_per_bet": 10,
+  "min_edge": 0.05,
+  "max_event_pages": 15,
+  "max_cost_per_run_usd": 2.0,
+  "tracked_cost_factor": 0.6
+}

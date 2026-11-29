@@ -70,3 +70,11 @@ that changes `config/run_test.txt`, `config/run_review.txt` or `config/run_probe
 `tests/` checks the spend plan, staged funding, the cutoff handling, question selection,
 records and the panel logic against stand-ins for the framework. Run with `python -m pytest tests` (needs only
 `pytest`). They do not call Metaculus or any model; the Test Bot workflow does that.
+
+## E5: Kalshi paper test
+
+`agent/kalshi.py` uses the same model panel on Kalshi markets, on paper only. It reads Kalshi's
+public prices, never shows them to the models, and records the bet a fixed rule would make after
+Kalshi's taker fee. No account, no orders. Switch: `config/kalshi_paper.json` "enabled". Results:
+`records/kalshi/summary.md`.
+

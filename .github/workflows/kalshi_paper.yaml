@@ -1,0 +1,70 @@
+name: E5 Kalshi paper trading
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "13 */3 * * *" # every 3 hours
+  push:
+    branches: [main]
+    paths: ["config/run_kalshi.txt"] # a commit that changes this file starts a run
+
+# Shares one queue with the tournament job, so the two never run at once on the same key
+# and each job's spend can be measured from the key's usage.
+concurrency:
+  group: openrouter-key
+  cancel-in-progress: false
+
+permissions:
+  contents: write # the run saves its records under records/kalshi/
+
+# Paper only: reads Kalshi's public prices and records the bets a fixed rule would make.
+# No Kalshi account, no orders. Model calls use the OpenRouter key, capped in config/kalshi_paper.json.
+jobs:
+  paper_job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Check the switch
+        id: on
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('config/kalshi_paper.json')).get('enabled') is True else 1)"; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "E5 is switched off (config/kalshi_paper.json). Nothing to do."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.on.outputs.on == 'true'
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        if: steps.on.outputs.on == 'true'
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.13.1"
+      - name: Install dependencies
+        id: install
+        if: steps.on.outputs.on == 'true'
+        run: |
+          set -o pipefail
+          uv sync --locked 2>&1 | tee run.log
+      - name: Run the paper test
+        id: run
+        if: steps.on.outputs.on == 'true'
+        run: |
+          set -o pipefail
+          uv run python -m agent.kalshi 2>&1 | tee -a run.log
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Save a short log
+        if: always() && steps.on.outputs.on == 'true'
+        run: python3 .github/save_log.py kalshi "install=${{ steps.install.outcome }} run=${{ steps.run.outcome }}"
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      - name: Save the records
+        if: always() && steps.on.outputs.on == 'true'
+        run: bash .github/save_records.sh "E5 paper record"

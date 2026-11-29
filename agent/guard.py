@@ -294,11 +294,15 @@ def observed_cost_ratio(records: Sequence[dict], min_questions: int = 5, window:
     in the balance), never less than what the framework tracked.
     """
     runs = [r for r in records if r.get("kind") == "run" and (r.get("questions_attempted") or 0) > 0][-window:]
+    # spend by other jobs on the same key (records of kind "external"), taken out of the gaps
+    external = [(parse_time(r.get("ts")), r.get("cost_usd") or 0.0) for r in records if r.get("kind") == "external"]
     final: list[tuple[dict, float]] = []
     for this, nxt in zip(runs, runs[1:]):
         a, b = _usage(this), _usage(nxt)
         if a is not None and b is not None and b >= a:
-            final.append((this, b - a))
+            start, end = parse_time(this.get("ts")), parse_time(nxt.get("ts"))
+            other = sum(cost for ts, cost in external if ts and start and end and start < ts <= end)
+            final.append((this, max(b - a - other, 0.0)))
     if final:
         attempted = sum(r["questions_attempted"] for r, _ in final)
         estimated = sum(r.get("raw_est_total_usd") or 0.0 for r, _ in final)
