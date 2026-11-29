@@ -186,38 +186,74 @@ def eligible(event: dict, market: dict, cfg: PaperConfig, now: datetime) -> bool
     return rejection(event, market, cfg, now) is None
 
 
+def excluded_series(cfg: PaperConfig, opener: Callable[..., Any] | None = None) -> set[str]:
+    """Series tickers in the left-out categories (markets carry no category of their own)."""
+    tickers: set[str] = set()
+    for category in cfg.excluded_categories:
+        for series in get_json("/series", {"category": category}, opener, timeout=60).get("series") or []:
+            if series.get("ticker"):
+                tickers.add(str(series["ticker"]))
+    return tickers
+
+
+def series_of(event_ticker: str | None) -> str:
+    return str(event_ticker or "").split("-")[0]
+
+
 def list_candidates(cfg: PaperConfig, now: datetime, opener: Callable[..., Any] | None = None,
                     stats: dict | None = None) -> list[tuple[dict, dict]]:
-    """Open events with nested markets; at most one market per event (the one priced nearest 50%).
+    """Markets closing inside the window, filtered; at most one per event (the one priced nearest 50%).
 
-    `stats`, if given, collects how many events and markets were scanned and why markets were left out.
+    Returns (event stub, market) pairs; `enrich` fetches the event's title and category later.
+    `stats`, if given, collects how many markets were scanned and why markets were left out.
     """
-    found: list[tuple[dict, dict]] = []
     stats = stats if stats is not None else {}
     reasons: dict = stats.setdefault("rejected", {})
+    skip_series = excluded_series(cfg, opener)
+    stats["excluded_series"] = len(skip_series)
+    window = {
+        "min_close_ts": int((now + timedelta(days=cfg.min_days_to_close)).timestamp()),
+        "max_close_ts": int((now + timedelta(days=cfg.max_days_to_close)).timestamp()),
+        "mve_filter": "exclude",
+        "limit": 1000,
+    }
+    best: dict[str, dict] = {}
     cursor = None
     for _ in range(cfg.max_event_pages):
-        page = get_json("/events", {"status": "open", "with_nested_markets": "true", "limit": 200, "cursor": cursor}, opener)
-        events = page.get("events") or []
+        page = get_json("/markets", {**window, "cursor": cursor}, opener, timeout=60)
+        markets = page.get("markets") or []
         stats["pages"] = stats.get("pages", 0) + 1
-        stats["events"] = stats.get("events", 0) + len(events)
-        for event in events:
-            markets = []
-            for m in event.get("markets") or []:
-                stats["markets"] = stats.get("markets", 0) + 1
-                why = rejection(event, m, cfg, now)
-                if why is None:
-                    markets.append(m)
-                else:
-                    reasons[why] = reasons.get(why, 0) + 1
-            if markets:
-                best = min(markets, key=lambda m: abs(market_prices(m)["mid"] - 0.5))
-                found.append((event, best))
+        for m in markets:
+            stats["markets"] = stats.get("markets", 0) + 1
+            event_ticker = m.get("event_ticker")
+            stub = {"event_ticker": event_ticker, "series_ticker": series_of(event_ticker)}
+            why = "category" if stub["series_ticker"] in skip_series else rejection(stub, m, cfg, now)
+            if why is not None:
+                reasons[why] = reasons.get(why, 0) + 1
+                continue
+            current = best.get(event_ticker)
+            if current is None or abs(market_prices(m)["mid"] - 0.5) < abs(market_prices(current)["mid"] - 0.5):
+                best[event_ticker] = m
         cursor = page.get("cursor")
-        if not cursor:
+        if not cursor or not markets:
             break
-    stats["eligible_events"] = len(found)
-    return found
+    stats["eligible_events"] = len(best)
+    return [({"event_ticker": t, "series_ticker": series_of(t)}, m) for t, m in best.items()]
+
+
+def enrich(picked: Sequence[tuple[dict, dict]], cfg: PaperConfig, opener: Callable[..., Any] | None = None) -> list[tuple[dict, dict]]:
+    """Fetch each picked market's event for its title and category; drop any in a left-out category."""
+    out = []
+    for stub, market in picked:
+        try:
+            event = get_json(f"/events/{urllib.parse.quote(stub['event_ticker'])}", None, opener).get("event") or {}
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            continue
+        event = {**stub, **{k: v for k, v in event.items() if k != "markets"}}
+        if event.get("category") in cfg.excluded_categories:
+            continue
+        out.append((event, market))
+    return out
 
 
 def choose(candidates: Sequence[tuple[dict, dict]], done_tickers: set, done_events: set, limit: int) -> list[tuple[dict, dict]]:
@@ -417,8 +453,9 @@ def run(argv: list[str] | None = None, now: datetime | None = None, opener: Call
     record: dict = {"kind": "run", "ts": now.isoformat(timespec="seconds"), "settled_now": len(newly_settled)}
     if reason is None:
         scan: dict = {}
-        picked = choose(list_candidates(cfg, now, opener, scan), {f["ticker"] for f in forecasts},
-                        {f.get("event_ticker") for f in forecasts}, slots)
+        shortlist = choose(list_candidates(cfg, now, opener, scan), {f["ticker"] for f in forecasts},
+                           {f.get("event_ticker") for f in forecasts}, slots * 3)
+        picked = enrich(shortlist, cfg, opener)[:slots]
         record["scan"] = scan
         if not picked:
             reason = "no eligible market"

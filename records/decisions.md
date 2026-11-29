@@ -16,6 +16,10 @@ Newest first. Each entry: date, what changed, the evidence, who decided.
   after fees below zero once 40 or more markets have resolved.
 - The tournament job and E5 now share one GitHub run queue (`openrouter-key`), so they never spend
   on the key at once; E5's spend is taken out of the tournament job's cost measurement.
+- First runs found nothing: paging through events in Kalshi's default order reached 3,000 events,
+  nearly all closing after the 14-day window. The scan now asks Kalshi for markets closing inside
+  the window, leaves out series in the excluded categories, and fetches event details only for
+  the markets it picks.
 
 ## 2026-11-24: GitHub disabled the fork's workflows (agent)
 

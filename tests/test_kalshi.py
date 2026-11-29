@@ -45,10 +45,15 @@ class FakeResponse(io.BytesIO):
 
 
 class FakeApi:
-    """Kalshi's public endpoints and OpenRouter's key endpoint, from fixed data."""
+    """Kalshi's public endpoints and OpenRouter's key endpoint, from fixed data.
+
+    `pages` is a list of pages, each a list of events with their markets nested, as a way to write
+    the data down; the fake serves them the way Kalshi does: markets in pages, events and series apart.
+    """
 
     def __init__(self, pages, settled=None, usage=(1.0, 1.4), fee_multiplier=1.0):
-        self.pages = pages
+        self.market_pages = [[m for e in page for m in e["markets"]] for page in pages]
+        self.events = {e["event_ticker"]: e for page in pages for e in page}
         self.settled = settled or {}
         self.usage = list(usage)
         self.fee_multiplier = fee_multiplier
@@ -63,14 +68,23 @@ class FakeApi:
         parsed = urllib.parse.urlparse(url)
         path = parsed.path.replace("/trade-api/v2", "")
         query = dict(urllib.parse.parse_qsl(parsed.query))
-        if path == "/events":
+        if path == "/markets":
+            assert query["mve_filter"] == "exclude" and int(query["min_close_ts"]) < int(query["max_close_ts"])
             index = int(query.get("cursor") or 0)
-            body = {"events": self.pages[index], "cursor": str(index + 1) if index + 1 < len(self.pages) else ""}
+            pages = self.market_pages or [[]]
+            body = {"markets": pages[index], "cursor": str(index + 1) if index + 1 < len(pages) else ""}
+        elif path == "/series":
+            body = {"series": [{"ticker": e["series_ticker"], "category": e["category"]}
+                               for e in self.events.values() if e["category"] == query["category"]]}
+        elif path.startswith("/series/"):
+            body = {"series": {"fee_multiplier": self.fee_multiplier, "fee_type": "quadratic"}}
+        elif path.startswith("/events/"):
+            ticker = urllib.parse.unquote(path.split("/")[-1])
+            e = self.events[ticker]
+            body = {"event": {k: v for k, v in e.items() if k != "markets"}, "markets": e["markets"]}
         elif path.startswith("/markets/"):
             ticker = urllib.parse.unquote(path.split("/")[-1])
             body = {"market": self.settled.get(ticker, {"ticker": ticker, "status": "active", "result": ""})}
-        elif path.startswith("/series/"):
-            body = {"series": {"fee_multiplier": self.fee_multiplier, "fee_type": "quadratic"}}
         else:
             raise AssertionError(f"unexpected url {url}")
         return FakeResponse(json.dumps(body).encode())
@@ -190,16 +204,29 @@ def test_one_market_per_event_across_pages_then_soonest_first():
     cfg = kalshi.load_config(REPO_ROOT / "config" / "kalshi_paper.json")
     pages = [
         [event("E1", [market("E1-A", "E1", bid=0.10, ask=0.14), market("E1-B", "E1", bid=0.46, ask=0.50)]),
-         event("E2", [market("E2-A", "E2", days=2)], category="Sports")],
+         event("SPORT-2", [market("SPORT-2-A", "SPORT-2", days=2)], category="Sports")],
         [event("E3", [market("E3-A", "E3", days=2)]), event("E4", [market("E4-A", "E4", days=9)])],
     ]
+    api = FakeApi(pages)
     stats: dict = {}
-    found = kalshi.list_candidates(cfg, NOW, FakeApi(pages), stats)
-    assert [m["ticker"] for _e, m in found] == ["E1-B", "E3-A", "E4-A"]
-    assert stats == {"rejected": {"category": 1}, "pages": 2, "events": 4, "markets": 5, "eligible_events": 3}
+    found = kalshi.list_candidates(cfg, NOW, api, stats)
+    assert sorted(m["ticker"] for _e, m in found) == ["E1-B", "E3-A", "E4-A"]
+    assert stats == {"rejected": {"category": 1}, "excluded_series": 1, "pages": 2, "markets": 5, "eligible_events": 3}
     picked = kalshi.choose(found, done_tickers={"E4-A"}, done_events={"E1"}, limit=5)
     assert [m["ticker"] for _e, m in picked] == ["E3-A"]
     assert [m["ticker"] for _e, m in kalshi.choose(found, set(), set(), 2)] == ["E3-A", "E1-B"]
+    enriched = kalshi.enrich(kalshi.choose(found, set(), set(), 3), cfg, api)
+    assert [(e["title"], e["category"]) for e, _m in enriched][0] == ("Event E3", "Politics")
+
+
+def test_events_found_in_a_left_out_category_are_dropped_when_enriched():
+    cfg = kalshi.load_config(REPO_ROOT / "config" / "kalshi_paper.json")
+    # a sports event whose series the category list missed
+    e = event("ODD-1", [market("ODD-1-A", "ODD-1", days=2)], category="Sports", series="ODDSERIES")
+    api = FakeApi([[e]])
+    api.events["ODD-1"]["series_ticker"] = "ODDSERIES"
+    stub = ({"event_ticker": "ODD-1", "series_ticker": "ODD"}, e["markets"][0])
+    assert kalshi.enrich([stub], cfg, api) == []
 
 
 def test_questions_never_show_the_market_price():
