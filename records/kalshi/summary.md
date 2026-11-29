@@ -1,6 +1,6 @@
 # E5: Kalshi paper trading
 
-generated 2026-11-29T15:52:32+00:00
+generated 2026-11-29T18:59:00+00:00
 
 Paper only: no account, no orders, no money at stake. Lower Brier is better.
 
