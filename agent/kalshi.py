@@ -459,7 +459,9 @@ def run(argv: list[str] | None = None, now: datetime | None = None, opener: Call
                           usage_before=before.usage, usage_after=after.usage, provider_cost_usd=provider,
                           tracked_cost_usd=tracked, cost_usd=round(cost, 4), errors=errors)
     record["reason"] = reason or "ok"
-    if reason is None or newly_settled or not runs or runs[-1].get("reason") != record["reason"]:
+    if "scan" in record:
+        print(f"Scan: {json.dumps(record['scan'], sort_keys=True)}")
+    if reason is None or newly_settled or "scan" in record or not runs or runs[-1].get("reason") != record["reason"]:
         guard.append_record(runs_path, record)
         runs.append(record)
 
