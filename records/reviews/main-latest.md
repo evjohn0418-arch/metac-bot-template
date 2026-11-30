@@ -1,25 +1,30 @@
 # Review: Fall 2026 FutureEval Bot Tournament
 
-user 313105 — generated 2026-11-26T07:11:31.875731+00:00
+user 313105 — generated 2026-11-30T07:30:49.435377+00:00
 
 ## Overall
 
-- No leaderboard entry found.
+- Rank: **354 / 688** (spot_peer_tournament)
+- Score: **-24.43**
+- Medal: none
+- Mean coverage: 0.74 (over 1 scored questions)
 
 ## Participation
 
-- Questions: 27
-- Forecasted: 27
-- Scored: 0
-- Forecasted but unscored: 27 (0 resolved without a score)
-- Traced: 27 (0 ran only after spot scoring time)
+- Questions: 40
+- Forecasted: 40
+- Scored: 1
+- Forecasted but unscored: 39 (0 resolved without a score)
+- Traced: 40 (0 ran only after spot scoring time)
 
 ### By tournament
 
-- Fall 2026 FutureEval Bot Tournament: 27 questions (0 scored)
+- Fall 2026 FutureEval Bot Tournament: 40 questions (1 scored)
 
-## Best 0 (by spot peer score)
+## Best 1 (by spot peer score)
 
+1. -24.4 spot peer · -11.4 baseline · multiple_choice · [Which film will win the Étoile d’Or at the 2026 Marrakech International Film Festival?](https://www.metaculus.com/questions/46621/)
 
-## Worst 0 (by spot peer score)
+## Worst 1 (by spot peer score)
 
+1. -24.4 spot peer · -11.4 baseline · multiple_choice · [Which film will win the Étoile d’Or at the 2026 Marrakech International Film Festival?](https://www.metaculus.com/questions/46621/)
