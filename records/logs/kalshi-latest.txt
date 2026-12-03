@@ -1,13 +1,13 @@
 job: kalshi
-saved: 2026-12-02T22:56:57+00:00
+saved: 2026-12-03T02:29:00+00:00
 steps: install=success run=success
-run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/46989956180
-lines kept: 124 of 124
+run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/47019902513
+lines kept: 126 of 126
 
 Using CPython 3.11.18 interpreter at: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3
 Creating virtual environment at: .venv
-Resolved 115 packages in 0.95ms
-Installed 105 packages in 280ms
+Resolved 115 packages in 0.88ms
+Installed 105 packages in 198ms
  + aiofiles==25.1.0
  + aiohappyeyeballs==2.7.1
  + aiohttp==3.14.5
@@ -113,18 +113,20 @@ Installed 105 packages in 280ms
  + wcwidth==0.9.2
  + yarl==1.25.1
  + zipp==4.1.1
+Warning: Model openrouter/openai/gpt-4.1-mini does not support cost tracking.
+Scan: {"eligible_events": 31, "excluded_series": 6797, "markets": 15000, "pages": 15, "rejected": {"category": 13603, "low volume": 33, "not an open binary market": 48, "price near certain": 435, "spread too wide": 820}}
 # E5: Kalshi paper trading
 
-generated 2026-12-02T22:56:57+00:00
+generated 2026-12-03T02:28:13+00:00
 
 Paper only: no account, no orders, no money at stake. Lower Brier is better.
 
-- Markets forecast: 24, resolved: 0
+- Markets forecast: 26, resolved: 0
 - Brier score, bot: n/a; market price at the time: n/a
-- Paper bets: 15, resolved: 0, won: 0
+- Paper bets: 16, resolved: 0, won: 0
 - Paper staked: $0, paper profit after fees: $0 (n/a)
-- Model spend: $2.0181 of the $15 cap
+- Model spend: $2.1557 of the $15 cap
 
 Stop rule: paper profit after fees below zero once 40 or more markets have resolved.
 
-Run: daily market limit reached
+Run: ok
