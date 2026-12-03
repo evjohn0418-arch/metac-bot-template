@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-03T02:28:13+00:00",
-  "markets_forecast": 26,
-  "markets_resolved": 0,
-  "brier_bot": null,
-  "brier_market": null,
-  "paper_bets": 16,
+  "generated": "2026-12-03T05:17:30+00:00",
+  "markets_forecast": 28,
+  "markets_resolved": 1,
+  "brier_bot": 0.0121,
+  "brier_market": 0.0169,
+  "paper_bets": 17,
   "paper_bets_resolved": 0,
   "paper_bets_won": 0,
   "paper_staked_usd": 0,
   "paper_pnl_usd": 0,
   "paper_roi_pct": null,
-  "model_spend_usd": 2.1557
+  "model_spend_usd": 2.2948
 }
