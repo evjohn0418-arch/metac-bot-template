@@ -1,17 +1,17 @@
 {
-  "generated": "2026-11-30T07:32:13+00:00",
+  "generated": "2026-12-03T08:27:22+00:00",
   "main": {
     "tournament": "33121",
-    "questions": 199,
-    "forecast": 40,
+    "questions": 208,
+    "forecast": 49,
     "by_status": {
       "closed": {
-        "questions": 143,
-        "forecast": 39
+        "questions": 126,
+        "forecast": 47
       },
       "resolved": {
-        "questions": 56,
-        "forecast": 1
+        "questions": 82,
+        "forecast": 2
       }
     },
     "missed_before_bot_started": 156,
@@ -37,22 +37,29 @@
         "status": "closed"
       }
     ],
-    "coverage_pct": 20.1
+    "coverage_pct": 23.6
   },
   "minibench": {
     "tournament": "minibench",
     "questions": 60,
-    "forecast": 14,
+    "forecast": 59,
     "by_status": {
-      "resolved": {
+      "closed": {
         "questions": 60,
-        "forecast": 14
+        "forecast": 59
       }
     },
-    "missed_before_bot_started": 46,
-    "missed_after_bot_started": 0,
+    "missed_before_bot_started": 0,
+    "missed_after_bot_started": 1,
     "open_not_yet_forecast": 0,
-    "missed_examples": [],
-    "coverage_pct": 23.3
+    "missed_examples": [
+      {
+        "url": "https://www.metaculus.com/questions/46879",
+        "opened": "2026-12-01T07:49:52+00:00",
+        "closes": "2026-12-01T10:49:52+00:00",
+        "status": "closed"
+      }
+    ],
+    "coverage_pct": 98.3
   }
 }
