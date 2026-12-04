@@ -1,1 +1,2 @@
 {"brier_bot": 0.0121, "brier_market": 0.0169, "kind": "settlement", "pnl": null, "result": "yes", "ticker": "KXSPOTIFYWRAPPEDRELEASE-26-DEC03", "ts": "2026-12-03T05:17:30+00:00"}
+{"brier_bot": 0.2704, "brier_market": 0.0064, "kind": "settlement", "pnl": -0.96, "result": "no", "ticker": "KXPRESSSECANNOUNCE-26OCT-DEC04", "ts": "2026-12-04T07:30:15+00:00"}
