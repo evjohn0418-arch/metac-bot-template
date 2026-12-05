@@ -6,3 +6,4 @@
 {"brier_bot": 0.22562, "brier_market": 0.2025, "kind": "settlement", "pnl": null, "result": "no", "ticker": "KXPAYROLLS-26NOV-T100000", "ts": "2026-12-04T16:11:15+00:00"}
 {"brier_bot": 0.14062, "brier_market": 0.16, "kind": "settlement", "pnl": null, "result": "no", "ticker": "KXU3-26NOV-T4.1", "ts": "2026-12-04T16:11:15+00:00"}
 {"brier_bot": 0.19802, "brier_market": 0.22562, "kind": "settlement", "pnl": null, "result": "yes", "ticker": "KXACTBLUETOP-26DEC04-GHIN", "ts": "2026-12-04T16:11:15+00:00"}
+{"brier_bot": 0.27563, "brier_market": 0.18063, "kind": "settlement", "pnl": -4.58, "result": "yes", "ticker": "KXSILVERW-26DEC0417-T43.99", "ts": "2026-12-05T01:31:56+00:00"}
