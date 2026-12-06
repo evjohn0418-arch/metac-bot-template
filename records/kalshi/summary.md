@@ -1,13 +1,13 @@
 # E5: Kalshi paper trading
 
-generated 2026-12-06T01:18:48+00:00
+generated 2026-12-06T04:03:23+00:00
 
 Paper only: no account, no orders, no money at stake. Lower Brier is better.
 
-- Markets forecast: 44, resolved: 9
+- Markets forecast: 46, resolved: 9
 - Brier score, bot: 0.2962; market price at the time: 0.1874
-- Paper bets: 26, resolved: 3, won: 0
+- Paper bets: 27, resolved: 3, won: 0
 - Paper staked: $8.49, paper profit after fees: $-8.49 (-100.0%)
-- Model spend: $3.4024 of the $15 cap
+- Model spend: $3.544 of the $15 cap
 
 Stop rule: paper profit after fees below zero once 40 or more markets have resolved.
