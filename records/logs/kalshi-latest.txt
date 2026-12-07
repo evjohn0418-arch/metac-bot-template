@@ -1,13 +1,13 @@
 job: kalshi
-saved: 2026-12-07T16:18:10+00:00
+saved: 2026-12-07T22:09:34+00:00
 steps: install=success run=success
-run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/47864685097
+run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/47930938905
 lines kept: 124 of 124
 
 Using CPython 3.11.18 interpreter at: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3
 Creating virtual environment at: .venv
-Resolved 115 packages in 1ms
-Installed 105 packages in 398ms
+Resolved 115 packages in 0.81ms
+Installed 105 packages in 279ms
  + aiofiles==25.1.0
  + aiohappyeyeballs==2.7.1
  + aiohttp==3.14.5
@@ -115,14 +115,14 @@ Installed 105 packages in 398ms
  + zipp==4.1.1
 # E5: Kalshi paper trading
 
-generated 2026-12-07T16:18:09+00:00
+generated 2026-12-07T22:09:34+00:00
 
 Paper only: no account, no orders, no money at stake. Lower Brier is better.
 
-- Markets forecast: 54, resolved: 15
-- Brier score, bot: 0.2949; market price at the time: 0.1964
-- Paper bets: 32, resolved: 7, won: 1
-- Paper staked: $22.07, paper profit after fees: $-12.07 (-54.7%)
+- Markets forecast: 54, resolved: 17
+- Brier score, bot: 0.2914; market price at the time: 0.1827
+- Paper bets: 32, resolved: 9, won: 2
+- Paper staked: $31.96, paper profit after fees: $-11.96 (-37.4%)
 - Model spend: $4.1207 of the $15 cap
 
 Stop rule: paper profit after fees below zero once 40 or more markets have resolved.
