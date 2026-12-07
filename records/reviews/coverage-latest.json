@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-03T08:27:22+00:00",
+  "generated": "2026-12-07T07:36:26+00:00",
   "main": {
     "tournament": "33121",
-    "questions": 208,
-    "forecast": 49,
+    "questions": 229,
+    "forecast": 70,
     "by_status": {
       "closed": {
-        "questions": 126,
-        "forecast": 47
+        "questions": 136,
+        "forecast": 64
       },
       "resolved": {
-        "questions": 82,
-        "forecast": 2
+        "questions": 93,
+        "forecast": 6
       }
     },
     "missed_before_bot_started": 156,
@@ -37,7 +37,7 @@
         "status": "closed"
       }
     ],
-    "coverage_pct": 23.6
+    "coverage_pct": 30.6
   },
   "minibench": {
     "tournament": "minibench",
