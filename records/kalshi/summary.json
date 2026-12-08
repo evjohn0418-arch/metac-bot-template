@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-08T04:14:11+00:00",
-  "markets_forecast": 58,
+  "generated": "2026-12-08T07:27:33+00:00",
+  "markets_forecast": 60,
   "markets_resolved": 17,
   "brier_bot": 0.2914,
   "brier_market": 0.1827,
-  "paper_bets": 33,
+  "paper_bets": 34,
   "paper_bets_resolved": 9,
   "paper_bets_won": 2,
   "paper_staked_usd": 31.96,
   "paper_pnl_usd": -11.96,
   "paper_roi_pct": -37.4,
-  "model_spend_usd": 4.468
+  "model_spend_usd": 4.6266
 }
