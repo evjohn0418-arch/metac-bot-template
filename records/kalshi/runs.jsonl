@@ -52,3 +52,4 @@
 {"cost_usd": 0.166, "errors": [], "failed": 0, "forecast": 2, "kind": "run", "markets": 2, "provider_cost_usd": 0.04441799999999674, "reason": "ok", "scan": {"eligible_events": 22, "excluded_series": 7072, "markets": 15000, "pages": 15, "rejected": {"category": 13324, "low volume": 54, "not an open binary market": 53, "price near certain": 710, "spread too wide": 794}}, "settled_now": 0, "tracked_cost_usd": 0.27670599999999995, "ts": "2026-12-09T07:54:48+00:00", "usage_after": 22.2807604, "usage_before": 22.2363424}
 {"kind": "run", "reason": "daily market limit reached", "settled_now": 0, "ts": "2026-12-09T10:55:22+00:00"}
 {"kind": "run", "reason": "daily market limit reached", "settled_now": 2, "ts": "2026-12-09T16:52:19+00:00"}
+{"kind": "run", "reason": "daily market limit reached", "settled_now": 3, "ts": "2026-12-09T22:20:24+00:00"}

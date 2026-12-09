@@ -25,3 +25,6 @@
 {"brier_bot": 0.0676, "brier_market": 0.0121, "kind": "settlement", "pnl": -1.38, "result": "yes", "ticker": "KXCBDECISIONNZ-26DEC08-H25", "ts": "2026-12-09T04:39:21+00:00"}
 {"brier_bot": 0.25, "brier_market": 0.1764, "kind": "settlement", "pnl": null, "result": "no", "ticker": "KXEHSALES-26DEC09-T3.60", "ts": "2026-12-09T16:52:19+00:00"}
 {"brier_bot": 0.02723, "brier_market": 0.00722, "kind": "settlement", "pnl": -0.96, "result": "yes", "ticker": "KXCBDECISIONCANADA-26DEC-H25", "ts": "2026-12-09T16:52:19+00:00"}
+{"brier_bot": 0.1369, "brier_market": 0.16403, "kind": "settlement", "pnl": null, "result": "yes", "ticker": "KXFEDCOMBO-26DEC-25H-0", "ts": "2026-12-09T22:20:24+00:00"}
+{"brier_bot": 0.05522, "brier_market": 0.1089, "kind": "settlement", "pnl": 2.95, "result": "no", "ticker": "KXFEDDISSENT-26DEC-CHRI", "ts": "2026-12-09T22:20:24+00:00"}
+{"brier_bot": 0.08122, "brier_market": 0.02723, "kind": "settlement", "pnl": -2.01, "result": "no", "ticker": "KXFOMCDISSENTCOUNT-26DEC-1", "ts": "2026-12-09T22:20:24+00:00"}
