@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-09T13:45:40+00:00",
+  "generated": "2026-12-09T16:52:19+00:00",
   "markets_forecast": 66,
-  "markets_resolved": 25,
-  "brier_bot": 0.3166,
-  "brier_market": 0.1787,
+  "markets_resolved": 27,
+  "brier_bot": 0.3034,
+  "brier_market": 0.1722,
   "paper_bets": 37,
-  "paper_bets_resolved": 16,
+  "paper_bets_resolved": 17,
   "paper_bets_won": 3,
-  "paper_staked_usd": 57.41,
-  "paper_pnl_usd": -27.41,
-  "paper_roi_pct": -47.7,
+  "paper_staked_usd": 58.37,
+  "paper_pnl_usd": -28.37,
+  "paper_roi_pct": -48.6,
   "model_spend_usd": 5.0989
 }
