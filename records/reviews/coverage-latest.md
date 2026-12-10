@@ -1,17 +1,17 @@
 # Coverage: questions the bot forecast
 
-generated 2026-12-07T07:36:26+00:00
+generated 2026-12-10T07:57:02+00:00
 
 ## main
 
-- Questions listed: 229
-- Forecast by the bot: 70 (30.6%)
+- Questions listed: 240
+- Forecast by the bot: 81 (33.8%)
 - Missed, closed before the bot started: 156
 - Missed after the bot started: 3
 - Open, not forecast yet: 0
 
-  - closed: 64 of 136 forecast
-  - resolved: 6 of 93 forecast
+  - closed: 74 of 144 forecast
+  - resolved: 7 of 96 forecast
 
 ## minibench
 
