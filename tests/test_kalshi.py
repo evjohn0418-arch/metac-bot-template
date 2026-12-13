@@ -110,6 +110,7 @@ def fake_question(e, m):
 
 def raw_config(**changes) -> dict:
     raw = json.loads((REPO_ROOT / "config" / "kalshi_paper.json").read_text())
+    raw["enabled"] = True          # test runs start switched on, whatever the shipped switch says
     raw.update(changes)
     return raw
 
@@ -141,7 +142,7 @@ def workspace(tmp_path, monkeypatch, base_config):
 
 def test_shipped_config_is_capped_and_paper_only():
     cfg = kalshi.load_config(REPO_ROOT / "config" / "kalshi_paper.json")
-    assert cfg.enabled and cfg.budget_usd == 15.0 and cfg.predictions_per_market == 2
+    assert isinstance(cfg.enabled, bool) and cfg.budget_usd == 15.0 and cfg.predictions_per_market == 2
     assert cfg.max_markets_per_day * 2 <= 12 and cfg.max_cost_per_run_usd <= 2.0
     assert "Sports" in cfg.excluded_categories
     text = (REPO_ROOT / "agent" / "kalshi.py").read_text()

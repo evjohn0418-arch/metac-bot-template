@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, what changed, the evidence, who decided.
 
+## 2026-12-13: E5 stopped by its stop rule (agent, pre-agreed rule)
+
+- Records at 16:14 UTC: 90 markets forecast, 60 resolved. Paper profit after fees -$10.11 on 33
+  resolved bets ($110.11 staked, 10 won). Brier: bot 0.262, market price 0.169 (lower is better).
+- The approved stop rule (paper profit below zero once 40 or more markets have resolved) applies, so
+  `enabled` is now false: no new markets. The job keeps running to settle the 30 open paper bets, so
+  the final record stays complete. Model spend stopped at $6.88 of the $15 cap.
+- Lesson: on liquid Kalshi markets the panel was less accurate than the market price itself, so the
+  bets that disagreed with the price lost on average. No real-money stage follows.
+
 ## 2026-11-28: E5 Kalshi paper test approved and started (owner approval, agent design)
 
 - The owner approved E5 on Nov 28: a paper test of the same model panel on Kalshi markets, using

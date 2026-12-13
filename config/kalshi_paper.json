@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "budget_usd": 15.0,
   "predictions_per_market": 2,
   "max_markets_per_run": 2,
