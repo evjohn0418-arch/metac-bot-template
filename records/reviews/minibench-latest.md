@@ -1,6 +1,6 @@
 # Review: MiniBench
 
-user 313105 — generated 2026-12-10T07:56:21.665694+00:00
+user 313105 — generated 2026-12-14T08:15:15.671707+00:00
 
 ## Overall
 
@@ -8,15 +8,15 @@ user 313105 — generated 2026-12-10T07:56:21.665694+00:00
 
 ## Participation
 
-- Questions: 59
-- Forecasted: 59
+- Questions: 7
+- Forecasted: 7
 - Scored: 0
-- Forecasted but unscored: 59 (0 resolved without a score)
-- Traced: 59 (0 ran only after spot scoring time)
+- Forecasted but unscored: 7 (0 resolved without a score)
+- Traced: 7 (0 ran only after spot scoring time)
 
 ### By tournament
 
-- MiniBench: 59 questions (0 scored)
+- MiniBench: 7 questions (0 scored)
 
 ## Best 0 (by spot peer score)
 
