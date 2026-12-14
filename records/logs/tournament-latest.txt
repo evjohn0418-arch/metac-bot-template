@@ -1,9 +1,11 @@
 job: tournament
-saved: 2026-12-14T05:53:49+00:00
+saved: 2026-12-14T17:55:44+00:00
 steps: install=success run=failure
-run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/49222744284
-lines kept: 150 of 806
+run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/49353657028
+lines kept: 150 of 362
 
+    |           ^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2730, in exception_type
     |     raise e  # it's already mapped
     |     ^^^^^^^
     |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2651, in exception_type
@@ -23,7 +25,7 @@ During handling of the above exception, another exception occurred:
   |     self._reraise_exception_with_prepended_message(e, error_message)
   |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/forecast_bots/forecast_bot.py", line 748, in _reraise_exception_with_prepended_message
   |     raise ExceptionGroup(
-  | ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47077': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm.BadRequestError: OpenrouterException - {"error":{"message":"This API key\'s spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_nam
+  | ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47091': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm.BadRequestError: OpenrouterException - {"error":{"message":"This API key\'s spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_nam
   +-+---------------- 1 ----------------
     | Traceback (most recent call last):
     |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 461, in _make_common_async_call
@@ -143,14 +145,12 @@ Plan: go=True (ok); balance=22.782655 [funded]; main: 4 forecasts/question, mini
 🤖  Running mode=tournament, publish=yes
 
 Questions on main: {'open_seen': 0, 'already_forecast': 0, 'closed': 0, 'past_spot': 0, 'selected': 0, 'deferred': 0}
-Questions on minibench: {'open_seen': 7, 'already_forecast': 4, 'closed': 0, 'past_spot': 0, 'selected': 3, 'deferred': 0}
-Forecasting 3 question(s) on minibench, 3 at a time
+Questions on minibench: {'open_seen': 1, 'already_forecast': 0, 'closed': 0, 'past_spot': 0, 'selected': 1, 'deferred': 0}
+Forecasting 1 question(s) on minibench, 1 at a time
 
 ================================================================================
-❌  All 3 attempt(s) failed.
+❌  All 1 attempt(s) failed.
 
-  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47075': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
-  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47076': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
-  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47077': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
+  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47091': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
 ================================================================================
 
