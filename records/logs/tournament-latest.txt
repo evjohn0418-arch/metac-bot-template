@@ -1,0 +1,156 @@
+job: tournament
+saved: 2026-12-14T05:53:49+00:00
+steps: install=success run=failure
+run: https://github.com/evjohn0418-arch/metac-bot-template/actions/runs/49222744284
+lines kept: 150 of 806
+
+    |     raise e  # it's already mapped
+    |     ^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2651, in exception_type
+    |     _map_openrouter_exception(
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2154, in _map_openrouter_exception
+    |     raise BadRequestError(
+    | litellm.exceptions.BadRequestError: litellm.BadRequestError: OpenrouterException - {"error":{"message":"This API key's spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_name":null}},"user_id":"user_3ME4lATHTk6ChSWKrGHiHK5u47u"}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+  + Exception Group Traceback (most recent call last):
+  |   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/tasks.py", line 277, in __step
+  |     result = coro.send(None)
+  |              ^^^^^^^^^^^^^^^
+  |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/forecast_bots/forecast_bot.py", line 347, in _run_individual_question_with_error_propagation
+  |     self._reraise_exception_with_prepended_message(e, error_message)
+  |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/forecast_bots/forecast_bot.py", line 748, in _reraise_exception_with_prepended_message
+  |     raise ExceptionGroup(
+  | ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47077': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm.BadRequestError: OpenrouterException - {"error":{"message":"This API key\'s spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_nam
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 461, in _make_common_async_call
+    |     response = await async_httpx_client.post(
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/logging_utils.py", line 340, in async_wrapper
+    |     result: Final = await func(*args, **kwargs)
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/http_handler.py", line 868, in post
+    |     await _raise_masked_async_error(e, stream)
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/http_handler.py", line 549, in _raise_masked_async_error
+    |     raise MaskedHTTPStatusError(e, message=_text, text=_text) from None
+    | litellm.llms.custom_httpx.http_handler.MaskedHTTPStatusError: Client error '400 Bad Request' for url 'https://openrouter.ai/api/v1/chat/completions'
+    | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+    | 
+    | During handling of the above exception, another exception occurred:
+    | 
+    | Traceback (most recent call last):
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/main.py", line 681, in acompletion
+    |     response = await _resolve_dispatched_chat_response(init_response)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/main.py", line 746, in _resolve_dispatched_chat_response
+    |     return await pending
+    |            ^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 575, in async_completion
+    |     response: Final = await self._make_common_async_call(
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 478, in _make_common_async_call
+    |     raise self._handle_error(e=e, provider_config=provider_config)
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 6111, in _handle_error
+    |     raise provider_error
+    | litellm.llms.openrouter.common_utils.OpenRouterException: {"error":{"message":"This API key's spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_name":null}},"user_id":"user_3ME4lATHTk6ChSWKrGHiHK5u47u"}
+    | 
+    | During handling of the above exception, another exception occurred:
+    | 
+    | Traceback (most recent call last):
+    |   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/tasks.py", line 277, in __step
+    |     result = coro.send(None)
+    |              ^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/forecast_bots/forecast_bot.py", line 466, in _research_and_make_predictions
+    |     research = await self.run_research(question)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/main.py", line 139, in run_research
+    |     research = await researcher.invoke(prompt)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/general_llm.py", line 261, in invoke
+    |     await self._invoke_with_request_cost_time_and_token_limits_and_retry(prompt)
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/model_interfaces/retryable_model.py", line 58, in wrapper_with_access_to_self_variable
+    |     return await wrapper_with_action(self, *args, **kwargs)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    |     return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    |     do = await self.iter(retry_state=retry_state)
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    |     result = await action(retry_state)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 130, in inner
+    |     return call(*args, **kwargs)
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 482, in exc_check
+    |     retry_exc.reraise()
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 216, in reraise
+    |     raise self.last_attempt.result()
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    |     return self.__get_result()
+    |            ^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    |     raise self._exception
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    |     result = await fn(*args, **kwargs)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/model_interfaces/retryable_model.py", line 55, in wrapper_with_action
+    |     result = await func(self, *args, **kwargs)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/general_llm.py", line 273, in _invoke_with_request_cost_time_and_token_limits_and_retry
+    |     direct_call_response = await self._mockable_direct_call_to_model(prompt)
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/general_llm.py", line 292, in _mockable_direct_call_to_model
+    |     response = await self._call_litellm_dropping_deprecated_temperature(prompt)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/general_llm.py", line 374, in _call_litellm_dropping_deprecated_temperature
+    |     return await self._call_litellm(prompt)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/forecasting_tools/ai_models/general_llm.py", line 396, in _call_litellm
+    |     response = await acompletion(
+    |                ^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/chat_completions/dispatch.py", line 114, in acompletion
+    |     return await _ADISPATCH.arun(
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/rust_bridge/dispatch.py", line 114, in arun
+    |     return await python(*args, **kwargs)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/utils.py", line 2291, in wrapper_async
+    |     raise e
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/utils.py", line 2102, in wrapper_async
+    |     result = await original_function(*args, **call_kwargs)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/main.py", line 734, in acompletion
+    |     raise exception_type(
+    |           ^^^^^^^^^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2730, in exception_type
+    |     raise e  # it's already mapped
+    |     ^^^^^^^
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2651, in exception_type
+    |     _map_openrouter_exception(
+    |   File "/home/runner/work/metac-bot-template/metac-bot-template/.venv/lib/python3.11/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2154, in _map_openrouter_exception
+    |     raise BadRequestError(
+    | litellm.exceptions.BadRequestError: litellm.BadRequestError: OpenrouterException - {"error":{"message":"This API key's spend limit does not cover another paid tool call in this request.","code":400,"metadata":{"provider_name":null}},"user_id":"user_3ME4lATHTk6ChSWKrGHiHK5u47u"}
+    +------------------------------------
+
+Plan: go=True (ok); balance=22.782655 [funded]; main: 4 forecasts/question, minibench: 2 forecasts/question; up to 15 questions; run cap $10.00
+🤖  Running mode=tournament, publish=yes
+
+Questions on main: {'open_seen': 0, 'already_forecast': 0, 'closed': 0, 'past_spot': 0, 'selected': 0, 'deferred': 0}
+Questions on minibench: {'open_seen': 7, 'already_forecast': 4, 'closed': 0, 'past_spot': 0, 'selected': 3, 'deferred': 0}
+Forecasting 3 question(s) on minibench, 3 at a time
+
+================================================================================
+❌  All 3 attempt(s) failed.
+
+  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47075': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
+  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47076': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
+  ❌ ExceptionGroup: 1 sub-exceptions -> Error while processing question url: 'https://www.metaculus.com/questions/47077': 1 sub-exceptions -> All 1 research reports/predictions failed: Errors: ['BadRequestError: litellm....
+================================================================================
+
