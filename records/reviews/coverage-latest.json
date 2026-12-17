@@ -1,23 +1,29 @@
 {
-  "generated": "2026-12-14T08:15:56+00:00",
+  "generated": "2026-12-17T06:57:06+00:00",
   "main": {
     "tournament": "33121",
-    "questions": 254,
-    "forecast": 95,
+    "questions": 263,
+    "forecast": 103,
     "by_status": {
       "closed": {
-        "questions": 148,
-        "forecast": 81
+        "questions": 142,
+        "forecast": 84
       },
       "resolved": {
-        "questions": 106,
-        "forecast": 14
+        "questions": 121,
+        "forecast": 19
       }
     },
     "missed_before_bot_started": 156,
-    "missed_after_bot_started": 3,
+    "missed_after_bot_started": 4,
     "open_not_yet_forecast": 0,
     "missed_examples": [
+      {
+        "url": "https://www.metaculus.com/questions/46948",
+        "opened": "2026-12-14T12:00:00+00:00",
+        "closes": "2026-12-14T15:00:00+00:00",
+        "status": "closed"
+      },
       {
         "url": "https://www.metaculus.com/questions/46633",
         "opened": "2026-11-24T15:00:00+00:00",
@@ -37,39 +43,83 @@
         "status": "closed"
       }
     ],
-    "coverage_pct": 37.4
+    "coverage_pct": 39.2
   },
   "minibench": {
     "tournament": "minibench",
-    "questions": 14,
-    "forecast": 7,
+    "questions": 60,
+    "forecast": 43,
     "by_status": {
-      "open": {
-        "questions": 5,
-        "forecast": 0
-      },
       "closed": {
-        "questions": 9,
-        "forecast": 7
+        "questions": 60,
+        "forecast": 43
       }
     },
     "missed_before_bot_started": 0,
-    "missed_after_bot_started": 2,
-    "open_not_yet_forecast": 5,
+    "missed_after_bot_started": 17,
+    "open_not_yet_forecast": 0,
     "missed_examples": [
       {
-        "url": "https://www.metaculus.com/questions/47076",
-        "opened": "2026-12-14T04:51:57+00:00",
-        "closes": "2026-12-14T07:51:57+00:00",
+        "url": "https://www.metaculus.com/questions/47091",
+        "opened": "2026-12-14T16:41:17+00:00",
+        "closes": "2026-12-14T19:41:17+00:00",
         "status": "closed"
       },
       {
-        "url": "https://www.metaculus.com/questions/47075",
-        "opened": "2026-12-14T04:27:59+00:00",
-        "closes": "2026-12-14T07:27:59+00:00",
+        "url": "https://www.metaculus.com/questions/47090",
+        "opened": "2026-12-14T14:06:07+00:00",
+        "closes": "2026-12-14T17:06:07+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47089",
+        "opened": "2026-12-14T13:48:14+00:00",
+        "closes": "2026-12-14T16:48:14+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47088",
+        "opened": "2026-12-14T12:22:45+00:00",
+        "closes": "2026-12-14T15:22:45+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47087",
+        "opened": "2026-12-14T12:04:42+00:00",
+        "closes": "2026-12-14T15:04:42+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47086",
+        "opened": "2026-12-14T12:02:15+00:00",
+        "closes": "2026-12-14T15:02:15+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47085",
+        "opened": "2026-12-14T11:55:19+00:00",
+        "closes": "2026-12-14T14:55:19+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47084",
+        "opened": "2026-12-14T11:25:48+00:00",
+        "closes": "2026-12-14T14:25:48+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47083",
+        "opened": "2026-12-14T11:11:33+00:00",
+        "closes": "2026-12-14T14:11:33+00:00",
+        "status": "closed"
+      },
+      {
+        "url": "https://www.metaculus.com/questions/47082",
+        "opened": "2026-12-14T08:38:15+00:00",
+        "closes": "2026-12-14T11:38:15+00:00",
         "status": "closed"
       }
     ],
-    "coverage_pct": 50.0
+    "coverage_pct": 71.7
   }
 }
