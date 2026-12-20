@@ -28,12 +28,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Check the switch
         id: on
+        # Runs while new markets are switched on, and afterwards until every recorded paper bet has
+        # settled (agent/kalshi.py opens no new market when "enabled" is false; it only settles).
         run: |
-          if python3 -c "import json,sys; sys.exit(0 if json.load(open('config/kalshi_paper.json')).get('enabled') is True else 1)"; then
+          if python3 .github/kalshi_needs_run.py; then
             echo "on=true" >> "$GITHUB_OUTPUT"
           else
             echo "on=false" >> "$GITHUB_OUTPUT"
-            echo "E5 is switched off (config/kalshi_paper.json). Nothing to do."
+            echo "E5 is switched off and nothing is left to settle. Nothing to do."
           fi
       - uses: actions/setup-python@v5
         if: steps.on.outputs.on == 'true'

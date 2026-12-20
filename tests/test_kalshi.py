@@ -340,3 +340,18 @@ def test_tournament_bot_reads_e5_spend_from_its_records(tmp_path):
     guard.append_record(folder / "kalshi" / "runs.jsonl", {"kind": "run", "ts": "2026-11-29T14:00:00+00:00", "reason": "switched off in config"})
     assert agent_bot.external_spend(folder / "runs.jsonl") == [{"kind": "external", "ts": "2026-11-29T11:00:00+00:00", "cost_usd": 0.7}]
     assert agent_bot.external_spend(tmp_path / "nowhere" / "runs.jsonl") == []
+
+
+def test_switched_off_job_still_runs_until_every_bet_settles():
+    import datetime as dt, importlib.util
+    spec = importlib.util.spec_from_file_location("needs", REPO_ROOT / ".github" / "kalshi_needs_run.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    off = {"enabled": False, "last_open_date": "2026-12-21"}
+    f = [{"ticker": "A"}, {"ticker": "B"}]
+    day = dt.date(2026, 12, 20)
+    assert m.needs_run({**off, "enabled": True}, [], [], day)
+    assert m.needs_run(off, f, [{"ticker": "A"}], day)                      # B still open: keep settling
+    assert not m.needs_run(off, f, [{"ticker": "A"}, {"ticker": "B"}], day)  # all settled: idle
+    assert not m.needs_run(off, f, [{"ticker": "A"}], dt.date(2027, 2, 5))   # 45 days after the last open day: give up
+    shipped = json.loads((REPO_ROOT / ".github" / "workflows" / "kalshi_paper.yaml").read_text().count("kalshi_needs_run.py") and "1" or "0")
+    assert shipped == 1

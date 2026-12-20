@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, what changed, the evidence, who decided.
 
+## 2026-12-20: E5 settlement restarted (agent fix)
+
+- The Dec 13 switch-off also stopped settlement: the workflow skipped the whole job when `enabled`
+  was false, so no paper bet settled after Dec 13 16:14 UTC (30 markets still open). The Dec 13 note
+  that open bets "keep settling" was wrong.
+- Fix: the job now runs while new markets are on, and afterwards only until every recorded market
+  has settled (`.github/kalshi_needs_run.py`, at most 45 days after the last open day). With
+  `enabled` false, `agent/kalshi.py` opens no market and makes no model call; it only settles.
+
 ## 2026-12-13: E5 stopped by its stop rule (agent, pre-agreed rule)
 
 - Records at 16:14 UTC: 90 markets forecast, 60 resolved. Paper profit after fees -$10.11 on 33
