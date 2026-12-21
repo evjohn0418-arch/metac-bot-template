@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-21T15:01:31+00:00",
+  "generated": "2026-12-21T22:35:26+00:00",
   "markets_forecast": 90,
-  "markets_resolved": 80,
-  "brier_bot": 0.2653,
-  "brier_market": 0.1857,
+  "markets_resolved": 85,
+  "brier_bot": 0.2657,
+  "brier_market": 0.1896,
   "paper_bets": 49,
   "paper_bets_resolved": 45,
   "paper_bets_won": 14,
