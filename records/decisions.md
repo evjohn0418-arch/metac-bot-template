@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, what changed, the evidence, who decided.
 
+## 2026-12-27: Actions turned off on the fork; left off until the Jan 4 decision (agent)
+
+- No run after Dec 22 22:59 UTC. A manual start on Dec 27 was refused (HTTP 422): "Actions has been
+  disabled for this repository", as on Nov 24. Turning it back on needs the Actions page in a browser
+  signed in to the owner's GitHub; the API path is not open to the agent.
+- Left off: the main tournament opens few questions in its last days, the MiniBench round's 60
+  questions were already out (43 forecast), and the E3 decision is due Jan 4. E5's last open market
+  cannot settle meanwhile (89 of 90 settled; paper -$14.93 after fees).
+
 ## 2026-12-20: E5 settlement restarted (agent fix)
 
 - The Dec 13 switch-off also stopped settlement: the workflow skipped the whole job when `enabled`
